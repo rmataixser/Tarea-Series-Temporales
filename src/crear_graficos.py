@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import pandas as pd
+from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 
 def grafico_temporal(df, columna="value",
                      titulo="Beneficios trimestrales por acción - Coca-Cola",
@@ -31,3 +32,17 @@ def grafico_temporal(df, columna="value",
     ax.grid(alpha=0.3)
     plt.tight_layout()
     return ax
+
+
+def graficos_acf_pacf(serie, lags=24, titulo=""):
+    """Dibuja la ACF y la PACF de una serie, una al lado de la otra."""
+    serie = serie.dropna()
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 4))
+
+    plot_acf(serie, lags=lags, ax=ax1, zero=False)
+    plot_pacf(serie, lags=lags, ax=ax2, zero=False, method="ywm")
+
+    ax1.set_title(f"ACF {titulo}")
+    ax2.set_title(f"PACF {titulo}")
+    plt.tight_layout()
+    return fig
