@@ -26,7 +26,7 @@ Tarea-Series-Temporales/
 │   └── crear_graficos.py          # funciones de gráficos estándar
 ├── notebooks/                     # un notebook por parte del trabajo
 │   ├── modelo_A.ipynb             # Parte 2 · Modelo A (Box-Jenkins)
-│   └── ...                        # resto de partes
+│   └── modelo_B.ipynb             # Parte 3 · Modelo B (Box-Jenkins)
 └── ARQUITECTURA.md                # este documento
 ```
 
@@ -50,7 +50,7 @@ Tarea-Series-Temporales/
 | Función | Qué hace | Devuelve |
 |---|---|---|
 | `cargar_datos(ruta)` | Lee el CSV (`;`, `,`), convierte `anntime` a fecha, lo pone como índice y ordena | `DataFrame` con índice temporal y columna `value` |
-| `transformar(...)` | **Pendiente de añadir.** Aplica la transformación acordada en la parte 1 | `Series` transformada, sin NaN |
+| `transformar(...)` | Aplica la transformación acordada en la parte 1 | `Series` transformada, sin NaN |
 
 **Transformación acordada (parte 1):** logaritmo + 1 diferencia regular + 1 diferencia estacional (S = 4). Tras transformar, ADF p-valor ≈ 4,9e-05 → estacionaria.
 
@@ -157,7 +157,7 @@ graficos_acf_pacf(y, lags=NLAGS, titulo="- Serie original")
 plt.show()
 
 # Serie transformada
-z = np.log(y).diff().diff(S).dropna()   # → z = transformar(y) cuando exista
+z = transformar(y)
 graficos_acf_pacf(z, lags=NLAGS, titulo="- Serie transformada")
 plt.show()
 
