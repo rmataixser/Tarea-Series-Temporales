@@ -22,7 +22,7 @@ Los modelos ARIMA/SARIMA solo funcionan con series **estacionarias**: series cuy
 
 A simple vista ya se ve que no es estacionaria:
 
-- **Crece mucho.** El EPS pasa de 0,04 USD en 1983 a valores de 0,8–0,9 USD en 2009.
+- **Crece mucho.** El EPS pasa de 0,04 USD en 1983 a valores de entre 0,6 y 0,9 USD en 2009.
 - **Los altibajos crecen con ella.** La diferencia entre el mejor y el peor trimestre de un año era de 0,02 USD en 1984 y de 0,43 USD en 2008, más de 20 veces mayor.
 - **La ACF baja muy despacio** (0,89 en el retardo 1 y todavía 0,51 en el 16) y tiene picos en 4, 8, 12 y 16: hay tendencia y estacionalidad trimestral.
 - **El ADF lo confirma:** p-valor = 0,99. No se puede rechazar que sea no estacionaria.
@@ -37,6 +37,8 @@ A simple vista ya se ve que no es estacionaria:
 
 > El ADF por sí solo ya daba p < 0,05 tras la diferencia regular (p = 0,01). Aun así, la diferencia estacional hace falta: el ADF no detecta bien la estacionalidad, y la ACF muestra claramente que seguía ahí.
 
+> Los contrastes de clase lo confirman: `ndiffs` (ADF) da d = 1 y `nsdiffs` (OCSB) da D = 1 sobre log(y), como se comprueba en el notebook del modelo B.
+
 ## 5. Después de transformar
 
 | | Serie original | Serie transformada (`z`) |
@@ -48,7 +50,7 @@ A simple vista ya se ve que no es estacionaria:
 
 En la ACF de `z` solo destacan los retardos 1, 4 y 5, y desde el 6 todo queda dentro de la banda. La tendencia y la estacionalidad han desaparecido, y el ADF confirma que la serie ya es estacionaria.
 
-Con una diferencia de cada tipo es suficiente: diferenciar más solo añadiría ruido.
+Con una diferencia de cada tipo es suficiente, y los modelos estimados lo confirman. Según el Tema 3, si un parámetro MA estimado sale cercano a −1, la serie está sobrediferenciada: la diferencia sobrante crea una raíz unitaria en la parte MA. Aquí los MA estimados (θ = −0,41 y Θ = −0,82 en el modelo A; Θ = −0,82 en el modelo B) quedan lejos de −1: no hay sobrediferenciación, así que una diferencia de cada tipo es lo justo.
 
 ## 6. Cómo se usa en los modelos
 
